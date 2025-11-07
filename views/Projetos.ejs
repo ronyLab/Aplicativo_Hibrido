@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema profissional de gerenciamento de projetos">
+    <title>🎯 Projetos | <%= appName %></title>
+    <!-- Font Awesome Ícones -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<!-- Google Fonts - Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/projetos.css">
+    
+    <!-- Ícones -->
+
+</head>
+<body>
+<div class="navbar">
+    <div class="navbar-content">
+        <div class="navbar-brand">
+            <span>🚀</span>
+            <span>Aplicativo Híbrido</span>
+        </div>
+        <div class="navbar-links">
+            <a href="/"><i class="fas fa-home"></i> Início</a>
+            <a href="/projetos" class="active"><i class="fas fa-project-diagram"></i> Projetos</a>
+            <a href="/tarefas"><i class="fas fa-tasks"></i> Tarefas</a>
+            <a href="/dashboard"><i class="fas fa-chart-bar"></i> Dashboard</a>
+            <a href="/sobre"><i class="fas fa-info-circle"></i> Sobre</a>
+            <a href="/contato"><i class="fas fa-envelope"></i> Contato</a>
+            <div class="user-section">
+                <div class="user-info">
+                    <span class="user-name" id="user-name">👤 Usuário</span>
+                    <span class="user-email" id="user-email">email@example.com</span>
+                </div>
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <div class="container">
+        <!-- Cabeçalho Melhorado -->
+        <header class="page-header">
+            <div class="header-content">
+                <h1>🎯 Gerenciador de Projetos</h1>
+                <p>Organize suas tarefas de forma profissional e aumente sua produtividade</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-primary btn-large" onclick="abrirModalNovoProjeto()" 
+                        title="Criar novo projeto" aria-label="Criar novo projeto">
+                    <span class="btn-icon">➕</span>
+                    <span class="btn-text">Novo Projeto</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Estatísticas com Cards Melhorados -->
+        <section class="stats-section" aria-label="Estatísticas dos projetos">
+            <h2 class="section-title">📊 Visão Geral</h2>
+            <div class="stats-grid">
+                <article class="stats-card" data-stat="total">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <h3 id="total-projetos" class="stat-value">0</h3>
+                        <p class="stat-label">Total de Projetos</p>
+                    </div>
+                </article>
+                <article class="stats-card" data-stat="active">
+                    <div class="stat-icon">🚀</div>
+                    <div class="stat-content">
+                        <h3 id="projetos-ativos" class="stat-value">0</h3>
+                        <p class="stat-label">Em Andamento</p>
+                    </div>
+                </article>
+                <article class="stats-card" data-stat="completed">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3 id="projetos-concluidos" class="stat-value">0</h3>
+                        <p class="stat-label">Concluídos</p>
+                    </div>
+                </article>
+                <article class="stats-card" data-stat="tasks">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-content">
+                        <h3 id="total-tarefas-projetos" class="stat-value">0</h3>
+                        <p class="stat-label">Total de Tarefas</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Filtros Rápidos -->
+        <section class="filter-section">
+            <div class="filter-group">
+                <button class="filter-btn active" onclick="filtrarProjetos('todos')" data-filter="todos">
+                    🎯 Todos
+                </button>
+                <button class="filter-btn" onclick="filtrarProjetos('em_andamento')" data-filter="em_andamento">
+                    🚀 Em Andamento
+                </button>
+                <button class="filter-btn" onclick="filtrarProjetos('planejamento')" data-filter="planejamento">
+                    📝 Planejamento
+                </button>
+                <button class="filter-btn" onclick="filtrarProjetos('concluido')" data-filter="concluido">
+                    ✅ Concluídos
+                </button>
+            </div>
+        </section>
+
+        <!-- Lista de Projetos -->
+        <section id="projetos-container" aria-label="Lista de projetos" class="projetos-section">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Carregando projetos...</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal Premium - Novo/Editar Projeto -->
+    <div id="modal-projeto" class="modal" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal-backdrop" onclick="fecharModal()"></div>
+        <div class="modal-content" role="document">
+            <div class="modal-header">
+                <h2 id="modal-title" class="modal-title">➕ Novo Projeto</h2>
+                <button class="close-btn" onclick="fecharModal()" aria-label="Fechar modal">&times;</button>
+            </div>
+            
+            <form id="form-projeto" class="form-premium">
+                <input type="hidden" id="projeto-id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projeto-nome" class="form-label required">
+                            <span class="label-icon">📝</span>
+                            Nome do Projeto
+                        </label>
+                        <input 
+                            type="text" 
+                            id="projeto-nome" 
+                            class="form-control" 
+                            placeholder="Ex: Desenvolvimento do App"
+                            maxlength="100"
+                            required
+                            autofocus
+                        >
+                        <span class="field-hint">Mínimo 3 caracteres</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projeto-descricao" class="form-label">
+                            <span class="label-icon">📋</span>
+                            Descrição
+                        </label>
+                        <textarea 
+                            id="projeto-descricao" 
+                            class="form-control" 
+                            rows="4" 
+                            placeholder="Descreva os objetivos do projeto..."
+                            maxlength="500"
+                        ></textarea>
+                        <span class="field-hint">Opcional, máximo 500 caracteres</span>
+                    </div>
+                </div>
+
+                <div class="form-row grid-2">
+                    <div class="form-group">
+                        <label for="projeto-status" class="form-label">
+                            <span class="label-icon">🎯</span>
+                            Status
+                        </label>
+                        <select id="projeto-status" class="form-control">
+                            <option value="planejamento">📝 Planejamento</option>
+                            <option value="em_andamento">🚀 Em Andamento</option>
+                            <option value="pausado">⏸️ Pausado</option>
+                            <option value="concluido">✅ Concluído</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">🎨</span>
+                            Cor do Projeto
+                        </label>
+                        <div class="color-picker">
+                            <button type="button" class="color-option selected" style="background: #06b6d4;" 
+                                    data-color="#06b6d4" onclick="selecionarCor(this)" aria-label="Cor ciano">
+                            </button>
+                            <button type="button" class="color-option" style="background: #10b981;" 
+                                    data-color="#10b981" onclick="selecionarCor(this)" aria-label="Cor verde">
+                            </button>
+                            <button type="button" class="color-option" style="background: #f59e0b;" 
+                                    data-color="#f59e0b" onclick="selecionarCor(this)" aria-label="Cor laranja">
+                            </button>
+                            <button type="button" class="color-option" style="background: #ef4444;" 
+                                    data-color="#ef4444" onclick="selecionarCor(this)" aria-label="Cor vermelha">
+                            </button>
+                            <button type="button" class="color-option" style="background: #8b5cf6;" 
+                                    data-color="#8b5cf6" onclick="selecionarCor(this)" aria-label="Cor roxa">
+                            </button>
+                            <button type="button" class="color-option" style="background: #ec4899;" 
+                                    data-color="#ec4899" onclick="selecionarCor(this)" aria-label="Cor rosa">
+                            </button>
+                        </div>
+                        <input type="hidden" id="projeto-cor" value="#06b6d4">
+                    </div>
+                </div>
+
+                <div class="form-row grid-2">
+                    <div class="form-group">
+                        <label for="projeto-data-inicio" class="form-label">
+                            <span class="label-icon">📅</span>
+                            Data de Início
+                        </label>
+                        <input type="date" id="projeto-data-inicio" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projeto-data-fim" class="form-label">
+                            <span class="label-icon">🏁</span>
+                            Data de Conclusão
+                        </label>
+                        <input type="date" id="projeto-data-fim" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary btn-large">
+                        <span class="btn-icon">💾</span>
+                        <span class="btn-text">Salvar Projeto</span>
+                    </button>
+                    <button type="button" class="btn-secondary btn-large" onclick="fecharModal()">
+                        <span class="btn-icon">❌</span>
+                        <span class="btn-text">Cancelar</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal - Detalhes do Projeto -->
+    <div id="modal-detalhes" class="modal" role="dialog" aria-hidden="true">
+        <div class="modal-backdrop" onclick="fecharModalDetalhes()"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="detalhes-nome" class="modal-title">📁 Detalhes do Projeto</h2>
+                <button class="close-btn" onclick="fecharModalDetalhes()" aria-label="Fechar">&times;</button>
+            </div>
+            <div id="detalhes-content" class="modal-body">
+                <!-- Conteúdo dinâmico -->
+            </div>
+        </div>
+    </div>
+<script src="/js/projetos.js"></script>
+</body>
+</html>
+

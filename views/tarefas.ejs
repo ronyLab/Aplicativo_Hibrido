@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | <%= appName %></title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-dark: #0a192f;
+            --bg-medium: #112240;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-medium) 50%, #1a2332 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            animation: float 30s ease-in-out infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(40px, -40px); }
+            66% { transform: translate(-30px, 30px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, #0e7490 100%);
+            padding: 50px 40px;
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.3);
+            border: 2px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .page-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            margin: 0;
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Formulário */
+        .form-container {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.6), rgba(45, 74, 110, 0.4));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.15);
+            border: 2px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .form-container h3 {
+            color: #e0f2fe;
+            margin: 0 0 25px 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 2fr 3fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            color: #bae6fd;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .form-control {
+            padding: 12px;
+            border: 2px solid rgba(6, 182, 212, 0.2);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: rgba(6, 182, 212, 0.08);
+            color: white;
+            transition: all 0.3s ease;
+        }
+       
+        .form-control select,
+        #prioridade {
+            background: rgba(6, 182, 212, 0.08);
+            color: white;
+            border: 2px solid rgba(6, 182, 212, 0.2);
+        }
+
+        #prioridade option {
+            background: var(--bg-dark);
+            color: white;
+            padding: 10px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            background: rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.6);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: #7dd3fc;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.5);
+        }
+
+        /* Cards */
+        .card {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.6), rgba(45, 74, 110, 0.4));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.15);
+            border: 2px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .card h3 {
+            color: #e0f2fe;
+            margin: 0 0 20px 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        /* Estatísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stats-card {
+            background: rgba(6, 182, 212, 0.08);
+            border-radius: 15px;
+            padding: 28px;
+            text-align: center;
+            border: 2px solid rgba(6, 182, 212, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(6, 182, 212, 0.5);
+            background: rgba(6, 182, 212, 0.12);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.25);
+        }
+
+        .stats-card h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats-card p {
+            margin: 0;
+            color: #bae6fd;
+            font-weight: 600;
+        }
+        
+        /* Filtros */
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 22px;
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            background: rgba(6, 182, 212, 0.05);
+            color: #bae6fd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--primary);
+            background: rgba(6, 182, 212, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        /* Tarefas */
+        .task-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .task-card {
+            background: rgba(6, 182, 212, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 5px solid var(--primary);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .task-card:hover {
+            background: rgba(6, 182, 212, 0.12);
+            transform: translateX(5px);
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2);
+        }
+        
+        .task-card.completed {
+            opacity: 0.7;
+            border-left-color: var(--accent);
+        }
+        
+        .task-card.prioridade-alta {
+            border-left-color: var(--danger);
+        }
+        
+        .task-card.prioridade-media {
+            border-left-color: var(--warning);
+        }
+        
+        .task-card.prioridade-baixa {
+            border-left-color: var(--accent);
+        }
+        
+        .task-checkbox {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .task-content {
+            flex-grow: 1;
+        }
+        
+        .task-title {
+            margin: 0 0 8px 0;
+            color: #e0f2fe;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .task-title.completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+            color: #7dd3fc;
+        }
+        
+        .task-description {
+            margin: 0 0 10px 0;
+            color: #bae6fd;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .task-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: #7dd3fc;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .btn-danger:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Ações */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons a {
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .task-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Padrão -->
+    <div class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">
+                <span>🚀</span>
+                <span>Aplicativo Híbrido</span>
+            </div>
+            <div class="navbar-links">
+                <a href="/"><i class="fas fa-home"></i> Início</a>
+                <a href="/projetos"><i class="fas fa-project-diagram"></i> Projetos</a>
+                <a href="/tarefas" class="active"><i class="fas fa-tasks"></i> Tarefas</a>
+                <a href="/dashboard"><i class="fas fa-chart-bar"></i> Dashboard</a>
+                <a href="/sobre"><i class="fas fa-info-circle"></i> Sobre</a>
+                <a href="/contato"><i class="fas fa-envelope"></i> Contato</a>
+                <div class="user-section">
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">👤 Usuário</span>
+                        <span class="user-email" id="user-email">email@example.com</span>
+                    </div>
+                    <button onclick="logout()" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Cabeçalho -->
+        <div class="page-header">
+            <h1>📋 Gerenciador de Tarefas</h1>
+            <p><%= description %></p>
+        </div>
+
+        <!-- Formulário para Nova Tarefa -->
+        <div class="form-container">
+            <h3>➕ Adicionar Nova Tarefa</h3>
+            <form id="form-nova-tarefa" class="form-grid">
+                <div class="form-group">
+                    <label for="titulo">📝 Título *</label>
+                    <input type="text" id="titulo" class="form-control" placeholder="Digite o título" required>
+                </div>
+                <div class="form-group">
+                    <label for="descricao">📋 Descrição</label>
+                    <input type="text" id="descricao" class="form-control" placeholder="Opcional">
+                </div>
+                <div class="form-group">
+                    <label for="prioridade">🚨 Prioridade</label>
+                    <select id="prioridade" class="form-control">
+                        <option value="baixa">🟢 Baixa</option>
+                        <option value="media" selected>🟡 Média</option>
+                        <option value="alta">🔴 Alta</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <button type="submit" class="btn-primary">➕ Adicionar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="card">
+            <h3>📊 Estatísticas</h3>
+            <div class="stats-grid">
+                <div class="stats-card">
+                    <h2 id="total-tasks">0</h2>
+                    <p>Total de Tarefas</p>
+                </div>
+                <div class="stats-card">
+                    <h2 id="completed-tasks">0</h2>
+                    <p>Concluídas</p>
+                </div>
+                <div class="stats-card">
+                    <h2 id="pending-tasks">0</h2>
+                    <p>Pendentes</p>
+                </div>
+                <div class="stats-card">
+                    <h2 id="completion-rate">0%</h2>
+                    <p>Taxa de Conclusão</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="card">
+            <h3>🔍 Filtros</h3>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filtrarTarefas('todas')">🎯 Todas</button>
+                <button class="filter-btn" onclick="filtrarTarefas('pendentes')">⏳ Pendentes</button>
+                <button class="filter-btn" onclick="filtrarTarefas('concluidas')">✅ Concluídas</button>
+                <button class="filter-btn" onclick="filtrarTarefas('alta')">🔴 Alta</button>
+                <button class="filter-btn" onclick="filtrarTarefas('media')">🟡 Média</button>
+                <button class="filter-btn" onclick="filtrarTarefas('baixa')">🟢 Baixa</button>
+            </div>
+        </div>
+
+        <!-- Lista de Tarefas -->
+        <div class="card">
+            <h3>📝 Suas Tarefas</h3>
+            <div id="tasks-container" class="task-container">
+                <p style="text-align: center; color: #7dd3fc; padding: 40px 0;">
+                    ⏳ Carregando tarefas...
+                </p>
+            </div>
+        </div>
+
+        <!-- Ações em Lote -->
+        <div class="card">
+            <h3>⚙️ Ações</h3>
+            <div class="action-buttons">
+                <button class="btn-primary" onclick="carregarTarefas()">🔄 Atualizar</button>
+                <button class="btn-primary" onclick="marcarTodasConcluidas()">✅ Marcar Todas</button>
+                <button class="btn-primary" onclick="desmarcarTodas()">⏳ Desmarcar</button>
+                <button class="btn-danger" onclick="limparConcluidas()">🧹 Limpar</button>
+                <a href="/dashboard" class="btn-primary">📊 Dashboard</a>
+                <a href="/" class="btn-primary">🏠 Início</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let todasTarefas = [];
+        let filtroAtual = 'todas';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const userName = localStorage.getItem('userName') || sessionStorage.getItem('userName');
+            const userEmail = localStorage.getItem('userEmail') || sessionStorage.getItem('userEmail');
+            if (userName) document.getElementById('user-name').textContent = '👤 ' + userName;
+            if (userEmail) document.getElementById('user-email').textContent = userEmail;
+            
+            console.log('✅ Página de tarefas carregada');
+            carregarTarefas();
+            configurarFormulario();
+        });
+
+        async function carregarTarefas() {
+            try {
+                const response = await fetch('/api/tarefas');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                if (data.success) {
+                    todasTarefas = data.data;
+                    renderizarTarefas();
+                    atualizarEstatisticas();
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('❌ Erro ao carregar tarefas: ' + error.message);
+            }
+        }
+
+        function renderizarTarefas() {
+            const container = document.getElementById('tasks-container');
+            
+            if (!todasTarefas || todasTarefas.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #7dd3fc; padding: 40px 0;">📝 Nenhuma tarefa. Adicione uma!</p>';
+                return;
+            }
+
+            let tarefasFiltradas = aplicarFiltro(todasTarefas, filtroAtual);
+
+            if (tarefasFiltradas.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #7dd3fc; padding: 40px 0;">🔍 Nenhuma tarefa com este filtro.</p>';
+                return;
+            }
+
+            container.innerHTML = tarefasFiltradas.map(t => `
+                <div class="task-card ${t.concluida ? 'completed' : ''} prioridade-${t.prioridade}">
+                    <input type="checkbox" class="task-checkbox" ${t.concluida ? 'checked' : ''} 
+                           onchange="alternarStatusTarefa('${t.id}', this.checked)">
+                    <div class="task-content">
+                        <h4 class="task-title ${t.concluida ? 'completed' : ''}">${t.titulo}</h4>
+                        <p class="task-description">${t.descricao || 'Sem descrição'}</p>
+                        <div class="task-meta">
+                            <span>${t.prioridade.charAt(0).toUpperCase() + t.prioridade.slice(1)}</span>
+                            <span>📅 ${new Date(t.dataCriacao).toLocaleDateString('pt-BR')}</span>
+                        </div>
+                    </div>
+                    <button class="btn-danger" onclick="excluirTarefa('${t.id}', '${t.titulo}')">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        function aplicarFiltro(tarefas, filtro) {
+            switch(filtro) {
+                case 'pendentes': return tarefas.filter(t => !t.concluida);
+                case 'concluidas': return tarefas.filter(t => t.concluida);
+                case 'alta':
+                case 'media':
+                case 'baixa': return tarefas.filter(t => t.prioridade === filtro);
+                default: return tarefas;
+            }
+        }
+
+        function filtrarTarefas(filtro) {
+            filtroAtual = filtro;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderizarTarefas();
+        }
+
+        function configurarFormulario() {
+            document.getElementById('form-nova-tarefa').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const titulo = document.getElementById('titulo').value.trim();
+                const descricao = document.getElementById('descricao').value.trim();
+                const prioridade = document.getElementById('prioridade').value;
+                
+                if (!titulo || titulo.length < 3) {
+                    alert('❌ Título deve ter pelo menos 3 caracteres!');
+                    return;
+                }
+                
+                await adicionarTarefa(titulo, descricao, prioridade);
+            });
+        }
+
+        async function adicionarTarefa(titulo, descricao, prioridade) {
+            try {
+                const response = await fetch('/api/tarefas', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ titulo, descricao, prioridade })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('form-nova-tarefa').reset();
+                    await carregarTarefas();
+                    alert('✅ Tarefa adicionada!');
+                }
+            } catch (error) {
+                alert('❌ Erro ao adicionar: ' + error.message);
+            }
+        }
+
+        async function alternarStatusTarefa(id, concluida) {
+            try {
+                await fetch(`/api/tarefas/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ concluida })
+                });
+                await carregarTarefas();
+            } catch (error) {
+                alert('❌ Erro ao atualizar');
+            }
+        }
+
+        async function excluirTarefa(id, titulo) {
+            if (!confirm(`🗑️ Excluir "${titulo}"?`)) return;
+            
+            try {
+                await fetch(`/api/tarefas/${id}`, { method: 'DELETE' });
+                await carregarTarefas();
+                alert('✅ Tarefa excluída!');
+            } catch (error) {
+                alert('❌ Erro ao excluir');
+            }
+        }
+
+        function atualizarEstatisticas() {
+            const total = todasTarefas.length;
+            const concluidas = todasTarefas.filter(t => t.concluida).length;
+            const pendentes = total - concluidas;
+            const taxa = total > 0 ? Math.round((concluidas / total) * 100) : 0;
+            
+            document.getElementById('total-tasks').textContent = total;
+            document.getElementById('completed-tasks').textContent = concluidas;
+            document.getElementById('pending-tasks').textContent = pendentes;
+            document.getElementById('completion-rate').textContent = taxa + '%';
+        }
+
+        async function marcarTodasConcluidas() {
+            if (!confirm('✅ Marcar todas?')) return;
+            
+            const ids = todasTarefas.filter(t => !t.concluida).map(t => t.id);
+            if (ids.length === 0) {
+                alert('ℹ️ Todas já estão concluídas!');
+                return;
+            }
+            
+            try {
+                await fetch('/api/tarefas/marcar-multiplas', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids, concluida: true })
+                });
+                await carregarTarefas();
+                alert('✅ Marcadas!');
+            } catch (error) {
+                alert('❌ Erro');
+            }
+        }
+
+        async function desmarcarTodas() {
+            if (!confirm('❌ Desmarcar todas?')) return;
+            
+            const ids = todasTarefas.filter(t => t.concluida).map(t => t.id);
+            if (ids.length === 0) {
+                alert('ℹ️ Nenhuma está marcada!');
+                return;
+            }
+            
+            try {
+                await fetch('/api/tarefas/marcar-multiplas', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids, concluida: false })
+                });
+                await carregarTarefas();
+                alert('✅ Desmarcadas!');
+            } catch (error) {
+                alert('❌ Erro');
+            }
+        }
+
+        async function limparConcluidas() {
+            const concluidas = todasTarefas.filter(t => t.concluida);
+            if (concluidas.length === 0) {
+                alert('ℹ️ Nenhuma concluída!');
+                return;
+            }
+            
+            if (!confirm(`🧹 Excluir ${concluidas.length} concluída(s)?`)) return;
+            
+            try {
+                for (const t of concluidas) {
+                    await fetch(`/api/tarefas/${t.id}`, { method: 'DELETE' });
+                }
+                await carregarTarefas();
+                alert(`✅ ${concluidas.length} excluída(s)!`);
+            } catch (error) {
+                alert('❌ Erro');
+            }
+        }
+
+        function logout() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.href = '/login';
+            }
+        }
+    </script>
+</body>
+</html>

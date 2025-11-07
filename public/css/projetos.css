@@ -1,0 +1,305 @@
+/**
+ * 📁 ESTILOS DE PROJETOS - CORRIGIDO
+ * =======================
+ * Agora com layout FLEX (certinho como Tarefas)
+ */
+
+
+/* Projeto Container - FLEX (não grid!) */
+.projetos-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* Projeto Card */
+.projeto-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 25px;
+    border-left: 5px solid;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+
+.projeto-card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateX(5px);
+}
+
+
+.projeto-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+
+.projeto-info h3 {
+    margin: 0 0 8px 0;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+
+.projeto-info p {
+    margin: 0 0 10px 0;
+    color: #d1d5db;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+
+.projeto-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+
+.btn-icon {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+}
+
+
+/* Status Badge */
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+
+.status-planejamento { background: #dbeafe; color: #1e40af; }
+.status-em_andamento { background: #d1fae5; color: #065f46; }
+.status-pausado { background: #fed7aa; color: #92400e; }
+.status-concluido { background: #dcfce7; color: #166534; }
+
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    transition: width 0.3s ease;
+}
+
+
+/* Stats dentro do projeto */
+.projeto-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+    width: 100%;
+}
+
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+}
+
+
+.stat-item span:first-child {
+    font-size: 1.5rem;
+}
+
+
+.stat-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    text-transform: uppercase;
+}
+
+
+.stat-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+}
+
+
+/* Color Picker */
+.color-picker {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+
+.color-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+
+.color-option:hover {
+    transform: scale(1.1);
+}
+
+
+.color-option.selected {
+    border-color: white;
+    transform: scale(1.15);
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+
+/* Tarefa Mini */
+.tarefa-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #d1d5db;
+}
+
+
+.tarefa-mini input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #10b981;
+}
+
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #9ca3af;
+}
+
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+
+.empty-state h3 {
+    color: white;
+    margin: 20px 0 10px 0;
+}
+
+
+/* Grid 2 colunas */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+
+/* Loading Animation */
+.loading-spinner {
+    border: 3px solid rgba(6, 182, 212, 0.1);
+    border-radius: 50%;
+    border-top: 3px solid #06b6d4;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Toast Notifications */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #1e3a5f, #2d4a6e);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(6, 182, 212, 0.4);
+    border: 2px solid rgba(6, 182, 212, 0.3);
+    z-index: 9999;
+    animation: slideIn 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toast.success { border-color: #10b981; }
+.toast.error { border-color: #ef4444; }
+
+@keyframes slideIn {
+    from { transform: translateX(400px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Skeleton Loading */
+.skeleton {
+    background: linear-gradient(90deg, rgba(6, 182, 212, 0.05) 25%, rgba(6, 182, 212, 0.1) 50%, rgba(6, 182, 212, 0.05) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 8px;
+    height: 20px;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .projeto-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .projeto-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}

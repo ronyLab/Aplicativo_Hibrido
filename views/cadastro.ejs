@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | <%= appName %></title>
+    <link rel="stylesheet" href="/css/style.css">
+<style>
+    :root {
+        --primary: #06b6d4;
+        --primary-dark: #0891b2;
+        --accent: #10b981;
+        --bg-dark: #0a192f;
+        --bg-medium: #112240;
+        --text-primary: #e0f2fe;
+    }
+
+    body {
+        background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-medium) 50%, #1a2332 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: 
+            radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+        animation: float 30s ease-in-out infinite;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translate(0, 0); }
+        33% { transform: translate(40px, -40px); }
+        66% { transform: translate(-30px, 30px); }
+    }
+
+    .auth-container {
+        background: linear-gradient(135deg, rgba(30, 58, 95, 0.8), rgba(45, 74, 110, 0.6));
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+        border: 2px solid rgba(6, 182, 212, 0.3);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .auth-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .auth-header h1 {
+        color: white;
+        margin: 0 0 10px 0;
+        font-size: 2.5rem;
+        font-weight: 700;
+    }
+
+    .auth-header p {
+        color: #bae6fd;
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #bae6fd;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid rgba(6, 182, 212, 0.2);
+        border-radius: 10px;
+        background: rgba(6, 182, 212, 0.08);
+        color: white;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+
+    .form-control:focus {
+        outline: none;
+        background: rgba(6, 182, 212, 0.15);
+        border-color: rgba(6, 182, 212, 0.6);
+        box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+    }
+
+    .form-control.error {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.1);
+    }
+
+    .form-control.success {
+        border-color: #10b981;
+        background: rgba(16, 185, 129, 0.1);
+    }
+
+    .form-control::placeholder {
+        color: #7dd3fc;
+        opacity: 0.6;
+    }
+
+    .help-text {
+        font-size: 0.8rem;
+        color: #7dd3fc;
+        margin-top: 5px;
+    }
+
+    .password-strength {
+        margin-top: 8px;
+    }
+
+    .strength-bar {
+        height: 5px;
+        background: rgba(6, 182, 212, 0.1);
+        border-radius: 3px;
+        overflow: hidden;
+    }
+
+    .strength-fill {
+        height: 100%;
+        width: 0%;
+        transition: all 0.3s ease;
+        border-radius: 3px;
+    }
+
+    .strength-fill.weak { background: #ef4444; width: 33%; }
+    .strength-fill.medium { background: #f59e0b; width: 66%; }
+    .strength-fill.strong { background: #10b981; width: 100%; }
+
+    .strength-text {
+        font-size: 0.8rem;
+        margin-top: 5px;
+        color: #bae6fd;
+        font-weight: 600;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        cursor: pointer;
+        accent-color: var(--primary);
+    }
+
+    .checkbox-group label {
+        margin: 0;
+        color: #bae6fd;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        cursor: pointer;
+    }
+
+    .checkbox-group a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+    }
+
+    .checkbox-group a:hover {
+        color: white;
+        text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+    }
+
+    .btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-bottom: 15px;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(6, 182, 212, 0.5);
+    }
+
+    .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--primary);
+        border: 2px solid rgba(6, 182, 212, 0.3);
+        box-shadow: 0 4px 15px rgba(6, 182, 212, 0.15);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(6, 182, 212, 0.1);
+        border-color: rgba(6, 182, 212, 0.6);
+    }
+
+    .divider {
+        text-align: center;
+        margin: 25px 0;
+        position: relative;
+        color: #7dd3fc;
+    }
+
+    .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(6, 182, 212, 0.3);
+        z-index: 1;
+    }
+
+    .divider span {
+        background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-medium) 50%, #1a2332 100%);
+        padding: 0 15px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .auth-links {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .auth-links a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .auth-links a:hover {
+        color: white;
+        text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+    }
+
+    .alert {
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-weight: 600;
+        border-left: 4px solid;
+    }
+
+    .alert-error {
+        background: rgba(239, 68, 68, 0.15);
+        color: #fca5a5;
+        border-color: #ef4444;
+    }
+
+    .alert-success {
+        background: rgba(16, 185, 129, 0.15);
+        color: #6ee7b7;
+        border-color: #10b981;
+    }
+
+    @media (max-width: 600px) {
+        .auth-container {
+            padding: 30px 20px;
+        }
+
+        .auth-header h1 {
+            font-size: 2rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>📝 Cadastro</h1>
+            <p>Crie sua conta para gerenciar suas tarefas</p>
+        </div>
+
+        <!-- Alertas -->
+        <div id="alert-container"></div>
+
+        <!-- Formulário de Cadastro -->
+        <form id="cadastro-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nome">👤 Nome</label>
+                    <input type="text" id="nome" class="form-control" placeholder="Seu nome" required autocomplete="given-name">
+                </div>
+
+                <div class="form-group">
+                    <label for="sobrenome">👤 Sobrenome</label>
+                    <input type="text" id="sobrenome" class="form-control" placeholder="Seu sobrenome" required autocomplete="family-name">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">📧 E-mail</label>
+                <input type="email" id="email" class="form-control" placeholder="seu@email.com" required autocomplete="email">
+                <div class="help-text">Será usado para fazer login</div>
+            </div>
+
+            <div class="form-group">
+                <label for="telefone">📱 Telefone (opcional)</label>
+                <input type="tel" id="telefone" class="form-control" placeholder="(11) 99999-9999" autocomplete="tel">
+            </div>
+
+            <div class="form-group">
+                <label for="password">🔒 Senha</label>
+                <input type="password" id="password" class="form-control" placeholder="Crie uma senha forte" required autocomplete="new-password">
+                <div class="password-strength">
+                    <div class="strength-bar">
+                        <div class="strength-fill" id="strength-fill"></div>
+                    </div>
+                    <div class="strength-text" id="strength-text">Digite uma senha</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">🔐 Confirmar Senha</label>
+                <input type="password" id="confirm-password" class="form-control" placeholder="Repita sua senha" required autocomplete="new-password">
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">
+                    Aceito os <a href="#" onclick="mostrarTermos(); return false;">termos de uso</a> e 
+                    <a href="#" onclick="mostrarPrivacidade(); return false;">política de privacidade</a>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+                🚀 Criar Conta
+            </button>
+        </form>
+
+        <div class="divider">
+            <span>ou</span>
+        </div>
+
+        <a href="/login" class="btn btn-secondary">
+            🔐 Já tenho uma conta
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('cadastro-form');
+            const passwordField = document.getElementById('password');
+            const confirmPasswordField = document.getElementById('confirm-password');
+            const telefoneField = document.getElementById('telefone');
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await criarConta();
+            });
+
+            passwordField.addEventListener('input', verificarForcaSenha);
+            confirmPasswordField.addEventListener('input', verificarConfirmacaoSenha);
+            
+            // Máscara de telefone
+            telefoneField.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 11) {
+                    value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+                } else if (value.length >= 7) {
+                    value = value.replace(/(\d{2})(\d{4})(\d+)/, '($1) $2-$3');
+                } else if (value.length >= 3) {
+                    value = value.replace(/(\d{2})(\d+)/, '($1) $2');
+                }
+                e.target.value = value;
+            });
+        });
+
+        async function criarConta() {
+            if (!validarFormulario()) return;
+
+            const dados = {
+                nome: document.getElementById('nome').value.trim(),
+                sobrenome: document.getElementById('sobrenome').value.trim(),
+                email: document.getElementById('email').value.trim().toLowerCase(),
+                password: document.getElementById('password').value,
+                telefone: document.getElementById('telefone').value.trim() || null
+            };
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Criando...';
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dados)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    mostrarAlerta('✅ Conta criada com sucesso! Redirecionando...', 'success');
+                    setTimeout(() => window.location.href = '/login', 2000);
+                } else {
+                    mostrarAlerta('❌ ' + (data.message || 'Erro ao criar conta'), 'error');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                mostrarAlerta('❌ Erro de conexão com o servidor', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '🚀 Criar Conta';
+            }
+        }
+
+        function validarFormulario() {
+            const nome = document.getElementById('nome').value.trim();
+            const sobrenome = document.getElementById('sobrenome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const senha = document.getElementById('password').value;
+            const confirmacao = document.getElementById('confirm-password').value;
+            const terms = document.getElementById('terms').checked;
+
+            if (!nome || nome.length < 2) {
+                mostrarAlerta('❌ Nome deve ter pelo menos 2 caracteres', 'error');
+                return false;
+            }
+
+            if (!sobrenome || sobrenome.length < 2) {
+                mostrarAlerta('❌ Sobrenome deve ter pelo menos 2 caracteres', 'error');
+                return false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                mostrarAlerta('❌ E-mail inválido', 'error');
+                return false;
+            }
+
+            if (senha.length < 6) {
+                mostrarAlerta('❌ Senha deve ter pelo menos 6 caracteres', 'error');
+                return false;
+            }
+
+            if (senha !== confirmacao) {
+                mostrarAlerta('❌ As senhas não coincidem', 'error');
+                return false;
+            }
+
+            if (!terms) {
+                mostrarAlerta('❌ Você deve aceitar os termos de uso', 'error');
+                return false;
+            }
+
+            return true;
+        }
+
+        function verificarForcaSenha() {
+            const senha = document.getElementById('password').value;
+            const strengthFill = document.getElementById('strength-fill');
+            const strengthText = document.getElementById('strength-text');
+            
+            let score = 0;
+            if (senha.length >= 6) score += 1;
+            if (senha.length >= 10) score += 1;
+            if (/[a-z]/.test(senha)) score += 1;
+            if (/[A-Z]/.test(senha)) score += 1;
+            if (/[0-9]/.test(senha)) score += 1;
+            if (/[^A-Za-z0-9]/.test(senha)) score += 1;
+
+            if (score === 0) {
+                strengthFill.className = 'strength-fill';
+                strengthText.textContent = 'Digite uma senha';
+            } else if (score <= 2) {
+                strengthFill.className = 'strength-fill weak';
+                strengthText.textContent = 'Senha fraca';
+            } else if (score <= 4) {
+                strengthFill.className = 'strength-fill medium';
+                strengthText.textContent = 'Senha média';
+            } else {
+                strengthFill.className = 'strength-fill strong';
+                strengthText.textContent = 'Senha forte';
+            }
+        }
+
+        function verificarConfirmacaoSenha() {
+            const senha = document.getElementById('password').value;
+            const confirmacao = document.getElementById('confirm-password').value;
+            const confirmField = document.getElementById('confirm-password');
+            
+            if (!confirmacao) {
+                confirmField.className = 'form-control';
+                return;
+            }
+            
+            confirmField.className = senha === confirmacao ? 'form-control success' : 'form-control error';
+        }
+
+        function mostrarTermos() {
+            alert('📋 TERMOS DE USO\n\nEste é um aplicativo educacional desenvolvido para fins de demonstração.\n\n1. Os dados são armazenados temporariamente\n2. Não compartilhamos suas informações\n3. Use de forma responsável');
+        }
+
+        function mostrarPrivacidade() {
+            alert('🔒 POLÍTICA DE PRIVACIDADE\n\nSeus dados estão seguros:\n\n1. Não vendemos seus dados\n2. Usamos apenas para o funcionamento do app\n3. Você pode excluir sua conta a qualquer momento');
+        }
+
+        function mostrarAlerta(mensagem, tipo) {
+            const container = document.getElementById('alert-container');
+            container.innerHTML = `<div class="alert alert-${tipo}">${mensagem}</div>`;
+            setTimeout(() => container.innerHTML = '', 5000);
+        }
+    </script>
+</body>
+</html>
